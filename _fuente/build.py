@@ -15,12 +15,12 @@ TT = 'https://www.tiktok.com/@andres.overtone'
 def e(s): return html.escape(s, quote=True)
 
 PATHS = {  # url pública por idioma y página
- 'es': {'home': '/', 'book': '/agendar.html', 'thanks': '/gracias.html', 'priv': '/privacidad.html'},
- 'en': {'home': '/en/', 'book': '/en/book.html', 'thanks': '/en/thanks.html', 'priv': '/en/privacy.html'},
+ 'es': {'home': '/', 'book': '/agendar.html', 'thanks': '/gracias.html', 'priv': '/privacidad.html', 'tools': '/herramientas.html'},
+ 'en': {'home': '/en/', 'book': '/en/book.html', 'thanks': '/en/thanks.html', 'priv': '/en/privacy.html', 'tools': '/en/tools.html'},
 }
 FILES = {  # archivo de salida
- 'es': {'home': 'index.html', 'book': 'agendar.html', 'thanks': 'gracias.html', 'priv': 'privacidad.html'},
- 'en': {'home': 'en/index.html', 'book': 'en/book.html', 'thanks': 'en/thanks.html', 'priv': 'en/privacy.html'},
+ 'es': {'home': 'index.html', 'book': 'agendar.html', 'thanks': 'gracias.html', 'priv': 'privacidad.html', 'tools': 'herramientas.html'},
+ 'en': {'home': 'en/index.html', 'book': 'en/book.html', 'thanks': 'en/thanks.html', 'priv': 'en/privacy.html', 'tools': 'en/tools.html'},
 }
 OTHER = {'es': 'en', 'en': 'es'}
 
@@ -396,6 +396,122 @@ def build_priv(L):
 %s''' % (header(L, T, 'priv'), e(P['title']), e(P['updated']), P['html'], footer(L, T))
     return head(L, T, 'priv', T['privPageTitle'], P['desc']) + '\n' + body + '\n' + foot_scripts(L)
 
+
+AMZ_LIGHT1 = 'https://www.amazon.com/P96L-SmallRig-Portable-2500-9000K-Lighting/dp/B09G98NRQZ/ref=sr_1_4?sr=8-4'
+AMZ_LIGHT2 = 'https://www.amazon.com/clp/B0C69H5XMX?lv=shuf&language=es&channelId=500'
+AMZ_SONY = 'https://www.amazon.com/clp/B0CBN8Y77Z?lv=shuf&language=es&channelId=500'
+AMZ_TRIPOD = 'https://www.amazon.com/SmallRig-Aluminum-Camera-Tripod-Monopod/dp/B0B63VTW46/ref=sr_1_4?sr=8-4'
+
+TOOLS = {
+ 'es': {
+  'pageTitle': 'Herramientas para crear mejor contenido | Overtone Lab',
+  'desc': 'La lista de cámara, luz, trípode y herramientas que Andrés usa para grabar sus videos y conseguir clientes en redes sociales.',
+  'h1': 'Herramientas para crear mejor contenido',
+  'hi': '¡Hola!',
+  'intro1': 'Soy Andrés, ayudo a dueños de negocio a crecer y conseguir clientes reales en redes sociales.',
+  'intro2': 'Me preguntan mucho cómo grabo mis videos. Aquí te dejo una lista con todo lo que necesitas y las herramientas que yo mismo uso:',
+  'photoAlt': 'Andrés Giraldo, fundador de Overtone Lab',
+  'gear': 'Cámara, luz y trípode',
+  'light': 'Iluminación', 'lightTxt': 'La luz natural es más que suficiente casi siempre. Si quieres un poco más de control, prueba una de estas dos:',
+  'light1': 'Opción económica', 'light2': 'Opción más potente',
+  'cam': 'Cámara', 'camTxt': 'Casi siempre la cámara de tu celular es suficiente. Te recomiendo un iPhone 13 en adelante para tener un mínimo de calidad. Si quieres algo más avanzado o tu nicho es muy visual, la Sony a6700 es mi mejor recomendación.',
+  'camBtn': 'Ver la Sony a6700',
+  'tri': 'Trípode', 'triTxt': 'Mi recomendación es uno que te sirva para todo, tanto si usas tu celular como una cámara profesional. Este trípode SmallRig es muy resistente y te va a funcionar para todo lo que necesites.',
+  'triBtn': 'Ver el trípode',
+  'ideas': 'Para buscar ideas',
+  'ideasTxt': 'SandCastles es una herramienta increíble que te permite estudiar a tus competidores y analizar tu contenido para saber qué está funcionando y qué no.',
+  'ideasList': ['Detección automática de los videos con mejores resultados en tu nicho', 'Desglose de los componentes del éxito: gancho, cuerpo y llamado a la acción', 'Generador de guiones adaptados a tu marca y tu nicho'],
+  'ideasBtn': 'Probar SandCastles',
+  'auto': 'Automatización de comentarios',
+  'autoTxt': 'Deja de decir “más info en la bio”. Recibe más interacciones en tus publicaciones y empieza conversaciones reales 24/7 con ManyChat y sus respuestas automáticas.',
+  'autoList': ['Respuestas personalizadas e inmediatas para tus potenciales clientes', 'De hecho, así fue como recibiste esta guía: ManyChat se encargó de todo'],
+  'autoBtn': 'Probar ManyChat',
+  'autoAlt': '¿Quieres probar una alternativa gratuita?', 'autoAltBtn': 'Prueba esta',
+  'time': '¿No tienes tiempo para tu contenido?',
+  'timeTxt1': 'Incluso con todas estas herramientas puede que tu problema sea el tiempo. Las redes pueden ser frustrantes, más aún cuando estás a cargo de tu negocio.',
+  'timeTxt2': 'Justo para eso creé Overtone Lab. Yo me encargo de todo, desde la investigación y los guiones hasta la publicación y la automatización. Así tú sigues a cargo de tu negocio y solo debes preocuparte por atender a los clientes que te traiga.',
+  'timeBtn': 'Agendar llamada', 'results': 'Mira lo lejos que hemos llevado a nuestros clientes',
+  'together': 'Creemos algo increíble juntos',
+ },
+ 'en': {
+  'pageTitle': 'Tools to create better content | Overtone Lab',
+  'desc': 'The camera, lighting, tripod and tools Andrés uses to film his videos and win clients on social media.',
+  'h1': 'Tools to create better content',
+  'hi': 'Hi!',
+  'intro1': "I'm Andrés. I help business owners grow and win real clients on social media.",
+  'intro2': 'People often ask me how I film my videos. Here is a list with everything you need and the tools I use myself:',
+  'photoAlt': 'Andrés Giraldo, founder of Overtone Lab',
+  'gear': 'Camera, light and tripod',
+  'light': 'Lighting', 'lightTxt': 'Natural light is more than enough almost every time. If you want a bit more control, try one of these two:',
+  'light1': 'Budget option', 'light2': 'More powerful option',
+  'cam': 'Camera', 'camTxt': 'Your phone camera is almost always enough. I recommend an iPhone 13 or newer for a minimum level of quality. If you want something more advanced or your niche is very visual, the Sony a6700 is my top recommendation.',
+  'camBtn': 'See the Sony a6700',
+  'tri': 'Tripod', 'triTxt': 'My recommendation is one that works for everything, whether you shoot on your phone or a professional camera. This SmallRig tripod is very sturdy and will do the job for whatever you need.',
+  'triBtn': 'See the tripod',
+  'ideas': 'To find ideas',
+  'ideasTxt': 'SandCastles is an incredible tool that lets you study your competitors and analyze your content to see what is working and what is not.',
+  'ideasList': ['Automatic detection of the best-performing videos in your niche', 'Breakdown of what makes them work: hook, body and call to action', 'Script generator adapted to your brand and niche'],
+  'ideasBtn': 'Try SandCastles',
+  'auto': 'Comment automation',
+  'autoTxt': 'Stop saying "more info in the bio". Get more engagement on your posts and start real conversations 24/7 with ManyChat and its automatic replies.',
+  'autoList': ['Personalized, instant replies for your potential clients', 'In fact, this is how you got this guide: ManyChat took care of everything'],
+  'autoBtn': 'Try ManyChat',
+  'autoAlt': 'Want to try a free alternative?', 'autoAltBtn': 'Try this one',
+  'time': "Don't have time for your content?",
+  'timeTxt1': 'Even with all these tools, your problem may be time. Social media can be frustrating, even more so when you run your own business.',
+  'timeTxt2': 'That is exactly why I created Overtone Lab. I take care of everything, from research and scripts to posting and automation, so you stay in charge of your business and only worry about serving the clients we bring you.',
+  'timeBtn': 'Book a call', 'results': 'See how far we have taken our clients',
+  'together': "Let's create something incredible together",
+ },
+}
+
+def build_tools(L, T):
+    X = TOOLS[L]
+    def a(url, txt, cls='btn btn-p btn-s'):
+        return '<a class="%s" href="%s" target="_blank" rel="noopener sponsored">%s</a>' % (cls, url, e(txt))
+    def card(title, inner):
+        return '<div style="background:#fff;color:#2A2659;border-radius:24px;padding:28px 28px 30px"><h3 style="margin:0 0 10px;font-weight:900;font-size:24px;letter-spacing:-.01em">%s</h3>%s</div>' % (e(title), inner)
+    def lis(items):
+        return '<ul style="margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">%s</ul>' % ''.join(
+            '<li style="background:#EEEBFF;border-radius:14px;padding:14px 16px;font-weight:700;font-size:17px;line-height:1.35">%s</li>' % e(i) for i in items)
+    p = lambda t: '<p style="margin:0;font-size:18px;line-height:1.55;font-weight:500;color:#3D3868">%s</p>' % e(t)
+    row = lambda *btns: '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">%s</div>' % ''.join(btns)
+    gear = (card(X['light'], p(X['lightTxt']) + row(a(AMZ_LIGHT1, X['light1']), a(AMZ_LIGHT2, X['light2'])))
+          + card(X['cam'], p(X['camTxt']) + row(a(AMZ_SONY, X['camBtn'])))
+          + card(X['tri'], p(X['triTxt']) + row(a(AMZ_TRIPOD, X['triBtn']))))
+    body = '''%s
+<main id="tools" style="background:#7259F5;color:#fff">
+<section style="padding:48px 0 24px"><div class="wrap" style="max-width:980px">
+<h1 class="h1" style="font-size:clamp(36px,6vw,72px)">%s</h1>
+<div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:32px">
+<img src="%s" alt="%s" width="160" height="160" style="width:160px;height:160px;border-radius:50%%;object-fit:cover;border:4px solid #fff">
+<div style="flex:1 1 320px"><p style="margin:0 0 8px;font-weight:900;font-size:32px">%s</p>
+<p style="margin:0 0 12px;font-size:20px;line-height:1.5;font-weight:700">%s</p>
+<p style="margin:0;font-size:19px;line-height:1.5;font-weight:500">%s</p></div></div>
+</div></section>
+<section style="padding:24px 0 24px"><div class="wrap" style="max-width:980px">
+<h2 class="h2" style="font-size:clamp(28px,4vw,44px);margin-bottom:20px">%s</h2>
+<div style="display:grid;gap:16px">%s</div></div></section>
+<section style="padding:24px 0"><div class="wrap" style="max-width:980px;display:grid;gap:16px">
+%s
+%s</div></section>
+<section style="background:#2A2659;margin-top:32px;padding:56px 0 72px;text-align:center"><div class="wrap" style="max-width:820px">
+<h2 class="h2" style="font-size:clamp(28px,4vw,44px)">%s</h2>
+<p style="margin:20px 0 0;font-size:19px;line-height:1.55">%s</p>
+<p style="margin:16px 0 0;font-size:19px;line-height:1.55;font-weight:700">%s</p>
+<div style="margin-top:28px"><a class="btn btn-w" href="%s">%s</a></div>
+<p style="margin:22px 0 0;font-size:17px;font-weight:600"><a href="%s" style="color:#CDC5FD">%s</a></p>
+<p style="margin:48px 0 20px;font-weight:900;font-size:clamp(26px,3.6vw,40px);text-transform:uppercase;letter-spacing:-.01em;line-height:1.05">%s</p>%s
+</div></section>
+</main>
+%s''' % (header(L, T, 'tools'), e(X['h1']), img(L, 'andres-herramientas.webp'), e(X['photoAlt']), e(X['hi']), e(X['intro1']), e(X['intro2']),
+        e(X['gear']), gear,
+        card(X['ideas'], p(X['ideasTxt']) + lis(X['ideasList']) + row(a('https://app.sandcastles.ai/', X['ideasBtn']))),
+        card(X['auto'], p(X['autoTxt']) + lis(X['autoList']) + row(a('https://manychat.com/', X['autoBtn'])) + '<p style="margin:22px 0 0;font-size:17px;font-weight:700;color:#3D3868">%s</p>' % e(X['autoAlt']) + row(a('https://sendpulse.com/', X['autoAltBtn'], 'btn btn-n btn-s'))),
+        e(X['time']), e(X['timeTxt1']), e(X['timeTxt2']), link(L, 'book'), e(X['timeBtn']), link(L, 'home'), e(X['results']),
+        e(X['together']), icon_links(), footer(L, T))
+    return head(L, T, 'tools', X['pageTitle'], X['desc'], robots='noindex,follow') + '\n' + body + '\n' + foot_scripts(L)
+
 def write(path, content):
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -407,4 +523,5 @@ if __name__ == '__main__':
         write(FILES[L]['book'], build_book(L, T))
         write(FILES[L]['thanks'], build_thanks(L, T))
         write(FILES[L]['priv'], build_priv(L))
+        write(FILES[L]['tools'], build_tools(L, T))
     print('ok', OUT)
