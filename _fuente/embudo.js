@@ -203,16 +203,16 @@
   (function () {
     var wrap = document.querySelector('[data-rv]');
     if (!wrap) return;
-    var tr = wrap.querySelector('.rv-track'), ctl = wrap.querySelector('.rv-ctl');
-    var bar = ctl.querySelector('.rv-bar span'), btns = ctl.querySelectorAll('.rv-btn');
+    var tr = wrap.querySelector('.rv-track');
+    var btns = wrap.querySelectorAll('.rv-btn');
     function upd() {
       var max = tr.scrollWidth - tr.clientWidth;
-      if (max <= 4) { ctl.hidden = true; tr.classList.add('few'); return; }
-      tr.classList.remove('few'); ctl.hidden = false;
-      var w = Math.max(15, Math.min(100, tr.clientWidth / tr.scrollWidth * 100));
-      bar.style.width = w + '%';
-      bar.style.marginLeft = ((tr.scrollLeft / max) * (100 - w)) + '%';
-      btns[0].disabled = tr.scrollLeft <= 2; btns[1].disabled = tr.scrollLeft >= max - 2;
+      if (max <= 4) { Array.prototype.forEach.call(btns, function (b) { b.hidden = true; }); tr.classList.add('few'); tr.classList.remove('more-l', 'more-r'); return; }
+      tr.classList.remove('few');
+      Array.prototype.forEach.call(btns, function (b) { b.hidden = false; });
+      var atS = tr.scrollLeft <= 2, atE = tr.scrollLeft >= max - 2;
+      btns[0].disabled = atS; btns[1].disabled = atE;
+      tr.classList.toggle('more-l', !atS); tr.classList.toggle('more-r', !atE);
     }
     Array.prototype.forEach.call(btns, function (b) {
       b.addEventListener('click', function () {

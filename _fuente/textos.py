@@ -34,7 +34,7 @@ ES = {
  'lPosts': 'publicaciones', 'lFollowers': 'seguidores', 'lFollowing': 'seguidos',
  'testiTitle': 'Lo que dicen nuestros clientes',
  'revCount': '%d reseñas en Google Maps',
- 'aboutAlt': 'Andrés Giraldo, fundador de Overtone Lab', 'aboutTag': 'Quién está detrás', 'aboutTitle': 'Hola, soy Andrés', 'aboutTxt': 'Soy el fundador de Overtone Lab. Hago el contenido, me presento a las grabaciones y atiendo cada llamada.', 'bookAbout': 'Hablarás directamente conmigo, Andrés, fundador de Overtone Lab.',
+ 'aboutAlt': 'Andrés Giraldo, fundador de Overtone Lab', 'aboutTag': 'Quién está detrás', 'aboutTitle': 'Hola, soy Andrés', 'aboutTxt': 'Soy el fundador de Overtone Lab. Hago el contenido.', 'bookAbout': 'Hablarás directamente conmigo, Andrés, fundador de Overtone Lab.',
  'revSrc': 'Reseña en Google Maps', 'revPrev': 'Reseña anterior', 'revNext': 'Reseña siguiente',
  'testi': [
   {'q': '“100% recomendado trabajar con ellos… definitivamente la mejor inversión que puedes hacer para crecer en tu negocio y sobresalir a los demás… y te ayudarán a salir adelante sí o sí.”', 'name': 'Juan Pablo Hernández Ledesma', 'src': 'Reseña en Google Maps'},
@@ -172,7 +172,7 @@ EN = {
  'lPosts': 'posts', 'lFollowers': 'followers', 'lFollowing': 'following',
  'testiTitle': 'What our clients say',
  'revCount': '%d Google Maps reviews',
- 'aboutAlt': 'Andrés Giraldo, founder of Overtone Lab', 'aboutTag': 'Who is behind it', 'aboutTitle': 'Hi, I’m Andrés', 'aboutTxt': 'I’m the founder of Overtone Lab. I make the content, I show up to the filming and I take every call.', 'bookAbout': 'You will talk directly with me, Andrés, founder of Overtone Lab.',
+ 'aboutAlt': 'Andrés Giraldo, founder of Overtone Lab', 'aboutTag': 'Who is behind it', 'aboutTitle': 'Hi, I’m Andrés', 'aboutTxt': 'I’m the founder of Overtone Lab. I make the content.', 'bookAbout': 'You will talk directly with me, Andrés, founder of Overtone Lab.',
  'revSrc': 'Google Maps review', 'revPrev': 'Previous review', 'revNext': 'Next review',
  'testi': [
   {'q': '“100% recommended to work with them… definitely the best investment you can make to grow your business and stand out from the rest… and they will help you get ahead, no matter what.”', 'name': 'Juan Pablo Hernández Ledesma', 'src': 'Google Maps review · translated from Spanish'},
