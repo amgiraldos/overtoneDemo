@@ -25,7 +25,15 @@ FILES = {  # archivo de salida
 OTHER = {'es': 'en', 'en': 'es'}
 
 def pre(L): return '' if L == 'es' else '../'
-def asset(L, p): return pre(L) + 'assets/embudo/' + p
+import hashlib as _hl
+def _ver():
+    d = os.path.dirname(os.path.abspath(__file__)); h = _hl.md5()
+    for n in ('embudo.css', 'embudo.js', 'config.js'):
+        try: h.update(open(os.path.join(d, n), 'rb').read())
+        except OSError: pass
+    return h.hexdigest()[:8]
+_V = _ver()
+def asset(L, p): return pre(L) + 'assets/embudo/' + p + ('?v=' + _V if p.rsplit('.', 1)[-1] in ('css', 'js') else '')
 def img(L, p): return asset(L, 'img/' + p)
 def link(L, page):  # enlace relativo dentro del mismo idioma
     return os.path.basename(FILES[L][page])
@@ -95,7 +103,7 @@ def footer(L, T):
 <div style="display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:8px"><a href="%s" style="text-decoration:none;color:#CDC5FD;font-size:14px">%s</a><a href="%s" style="text-decoration:none;color:#CDC5FD;font-size:14px">%s</a></div>
 <p style="margin:8px 0 0;font-size:13px;font-weight:500;color:#CDC5FD">© %d OVERTONE LAB S.A.S. · NIT 902.089.100-3 · %s</p>
 </div></div>
-<div style="display:flex;align-items:center;gap:16px;max-width:360px"><img src="%s" alt="%s" width="96" height="96" loading="lazy" style="width:96px;height:96px;border-radius:50%%;object-fit:cover;flex:none;border:3px solid #7259F5"><div><p style="margin:0;font-weight:800;font-size:18px">%s</p><p style="margin:4px 0 0;font-size:15px;line-height:1.4;font-weight:500;color:#CDC5FD">%s</p></div></div></div></footer>''' % (e(T['ask']), WA_INFO, link(L, 'priv'), e(T['consentLink']), link(L, 'terms'), e(T['termsLink']), datetime.date.today().year, e(T['rights']), img(L, 'andres-sm.webp'), e(T['aboutAlt']), e(T['aboutTitle']), e(T['aboutTxt']))
+<div style="display:flex;align-items:center;gap:16px;max-width:360px"><img src="%s" alt="%s" width="104" height="104" loading="lazy" style="width:104px;height:104px;border-radius:22px;object-fit:cover;flex:none;border:3px solid #7259F5"><div><p style="margin:0;font-weight:800;font-size:18px">%s</p><p style="margin:4px 0 0;font-size:15px;line-height:1.4;font-weight:500;color:#CDC5FD">%s</p></div></div></div></footer>''' % (e(T['ask']), WA_INFO, link(L, 'priv'), e(T['consentLink']), link(L, 'terms'), e(T['termsLink']), datetime.date.today().year, e(T['rights']), img(L, 'andres-sm.webp'), e(T['aboutAlt']), e(T['aboutTitle']), e(T['aboutTxt']))
 
 def foot_scripts(L, extra_i18n=None):
     s = '<script src="%s"></script>\n' % asset(L, 'config.js')
