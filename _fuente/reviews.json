@@ -1,0 +1,151 @@
+{
+ "summary": {
+  "rating": {
+   "es": "5,0",
+   "en": "5.0"
+  },
+  "count": 12
+ },
+ "items": [
+  {
+   "name": "Sebastian Rincón Parra",
+   "stars": 5,
+   "date": null,
+   "original_lang": "es",
+   "es": {
+    "text": "“Trabajar con Andrés ha sido la mejor decisión para nuestro negocio, nos soluciona todo lo relacionado a nuestras redes, logra plasmar la esencia de nuestro gimnasio y a atraer más clientes\n\nSúper recomendado, logra plasmar mejor es todo el tiempo que nos ahorra, en solo un día nos deja listo el contenido de todo el mes, con demasiada calidad 💪🏽”",
+    "src": "Reseña en Google Maps"
+   },
+   "en": {
+    "text": "“Working with Andrés has been the best decision for our business. He takes care of everything related to our social media, captures the essence of our gym and attracts more clients.\n\nHighly recommended. And the time he saves us is the best part: in just one day he leaves the content for the whole month ready, with great quality 💪🏽”",
+    "src": "Google Maps review · translated from Spanish"
+   }
+  },
+  {
+   "name": "Manuel Durango",
+   "stars": 5,
+   "date": null,
+   "original_lang": "es",
+   "es": {
+    "text": "“Excelente servicio, una persona muy amable y creativa. 20 de 10 súper recomendado”",
+    "src": "Reseña en Google Maps"
+   },
+   "en": {
+    "text": "“Excellent service, a very kind and creative person. 20 out of 10, highly recommended”",
+    "src": "Google Maps review · translated from Spanish"
+   }
+  },
+  {
+   "name": "Juan José Rendón",
+   "stars": 5,
+   "date": null,
+   "original_lang": "es",
+   "es": {
+    "text": "“Excelente, el mejor servicio. Andrés es demasiado pro.”",
+    "src": "Reseña en Google Maps"
+   },
+   "en": {
+    "text": "“Excellent, the best service. Andrés is so pro.”",
+    "src": "Google Maps review · translated from Spanish"
+   }
+  },
+  {
+   "name": "Juan Pablo Hernández Ledesma",
+   "stars": 5,
+   "date": null,
+   "original_lang": "es",
+   "es": {
+    "text": "“100% recomendado trabajar con ellos… definitivamente la mejor inversión que puedes hacer para crecer en tu negocio y sobresalir a los demás… y te ayudarán a salir adelante sí o sí.”",
+    "src": "Reseña en Google Maps"
+   },
+   "en": {
+    "text": "“100% recommended to work with them… definitely the best investment you can make to grow your business and stand out from the rest… and they will help you get ahead, no matter what.”",
+    "src": "Google Maps review · translated from Spanish"
+   }
+  },
+  {
+   "name": "Shiva Bakshi",
+   "stars": 5,
+   "date": null,
+   "original_lang": "en",
+   "es": {
+    "text": "“Es muy fácil trabajar con ellos, son muy eficientes, detallistas y profesionales en lo que hacen… un equipo con una calidad muy difícil de conseguir en otro lugar.”",
+    "src": "Reseña en Google Maps · traducida del inglés"
+   },
+   "en": {
+    "text": "“Highly recommend Overtone! Extremely professional and easy to work with… They are extremely efficient, detail oriented and great at their job… they always get it right.”",
+    "src": "Google Maps review"
+   }
+  },
+  {
+   "name": "Sebastián Moncada",
+   "stars": 5,
+   "date": null,
+   "original_lang": "es",
+   "es": {
+    "text": "“Una experiencia increíble. Trabajar con Andrés y su equipo ha sido la mejor decisión que he tomado para mi empresa.”",
+    "src": "Reseña en Google Maps"
+   },
+   "en": {
+    "text": "“An incredible experience. Working with Andrés and his team has been the best decision I’ve made for my company.”",
+    "src": "Google Maps review · translated from Spanish"
+   }
+  },
+  {
+   "name": "Andrés López cocinero",
+   "stars": 5,
+   "date": null,
+   "original_lang": "es",
+   "es": {
+    "text": "“Hacen un trabajo increíble, saben cómo trasmitir la esencia del lugar y crear esa conexión con los clientes. ¡Muchas gracias!”",
+    "src": "Reseña en Google Maps"
+   },
+   "en": {
+    "text": "“They do an incredible job, they know how to convey the essence of the place and create that connection with customers. Thank you so much!”",
+    "src": "Google Maps review · translated from Spanish"
+   }
+  },
+  {
+   "name": "Ivan Linares",
+   "stars": 5,
+   "date": null,
+   "original_lang": "es",
+   "es": {
+    "text": "“Sobrepasa por mucho las expectativas que tienes, son muy profesionales en su trabajo y no veo la hora de volver a trabajar con ellos ! Gracias team Overtone Lab!”",
+    "src": "Reseña en Google Maps"
+   },
+   "en": {
+    "text": "“Far exceeds the expectations you have, they are very professional in their work and I can’t wait to work with them again! Thanks team Overtone Lab!”",
+    "src": "Google Maps review · translated from Spanish"
+   }
+  },
+  {
+   "name": "GMN",
+   "stars": 5,
+   "date": null,
+   "original_lang": "es",
+   "es": {
+    "text": "“Es especial en inigualable la calidad de su trabajo, tienen claro como llegar a lo que te propones y lo que quieres comunicar, gracias amigos”",
+    "src": "Reseña en Google Maps"
+   },
+   "en": {
+    "text": "“The quality of their work is special and unmatched, they are clear on how to get to what you set out to do and what you want to communicate, thanks friends”",
+    "src": "Google Maps review · translated from Spanish"
+   }
+  },
+  {
+   "name": "Alfred",
+   "stars": 5,
+   "date": null,
+   "original_lang": "en",
+   "es": {
+    "text": "“Un equipo profesional que te pondrá en marcha con tus videos en muy poco tiempo. ¡Muy recomendado!”",
+    "src": "Reseña en Google Maps · traducida del inglés"
+   },
+   "en": {
+    "text": "“Professional team that will get you up and running with your videos in no time! Highly recommended”",
+    "src": "Google Maps review"
+   }
+  }
+ ]
+}

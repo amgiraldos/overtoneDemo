@@ -19,6 +19,7 @@
 <meta property="og:image:alt" content="Overtone Lab: contenido para redes sociales en Medellín">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2A2659">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/embudo/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/embudo/img/apple-touch-icon.png">
@@ -40,7 +41,7 @@
 <h1 class="h2" style="font-size:clamp(30px,4.4vw,48px);color:#2A2659">Agenda tu llamada</h1>
 <p style="margin:12px 0 0;font-size:16px;font-weight:600;color:#3D3868">Reunión de descubrimiento · 30 min · Hora de Colombia (GMT-5)</p>
 <p style="margin:4px 0 0;font-size:16px;font-weight:600;color:#5546D9">Atendemos llamadas los miércoles, de 8:00 a 12:00 y de 13:00 a 18:00.</p>
-<div style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#DDD9FD;border-radius:16px;padding:14px 18px">
+<div style="margin-top:20px;display:flex;align-items:center;gap:14px"><img src="assets/embudo/img/andres-sm.webp" alt="Andrés Giraldo, fundador de Overtone Lab" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none"><p style="margin:0;font-size:16px;line-height:1.4;font-weight:700;color:#2A2659">Hablarás directamente conmigo, Andrés, fundador de Overtone Lab.</p></div><div style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#DDD9FD;border-radius:16px;padding:14px 18px">
 <span style="font-weight:700;font-size:15px;line-height:1.4;color:#2A2659">¿Prefieres atención inmediata o vernos en persona?</span>
 <a class="btn btn-n btn-s" href="https://api.whatsapp.com/send?phone=573024451526&text=Hola%21%20Quiero%20ayuda%20urgente.%0A%0AMi%20nombre%3A%20%0AMi%20negocio%3A%20%0AMis%20redes%3A%20" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div>
 <p id="demoNote" hidden style="margin:16px 0 0;padding:10px 14px;border-radius:12px;background:#FFF3CD;color:#7A5B00;font-weight:700;font-size:14px">MODO DE PRUEBA: horarios de ejemplo. El calendario real aún no está conectado.</p>
@@ -69,8 +70,9 @@
 <label class="lb" for="f-email">Correo <span class="req">*</span></label><input id="f-email" class="in" type="email" autocomplete="email">
 <label class="lb" for="f-ref">¿Quién te refirió? (opcional)</label><input id="f-ref" class="in" type="text">
 <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" type="text" tabindex="-1" autocomplete="off"></div>
-<div style="display:flex;gap:12px;align-items:flex-start;margin-top:28px"><input id="f-consent" type="checkbox" style="width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:#5546D9">
-<label for="f-consent" style="font-size:15px;line-height:1.5;color:#3D3868">Autorizo el tratamiento de mis datos para contactarme sobre este servicio. <a href="privacidad.html" target="_blank" rel="noopener" style="color:#5546D9">Política de privacidad</a> <span class="req">*</span></label></div>
+<p style="margin:24px 0 0;font-size:14px;line-height:1.5;color:#3D3868">Usaremos tus datos solo para agendar tu llamada y contactarte sobre este servicio.</p>
+<div style="display:flex;gap:12px;align-items:flex-start;margin-top:12px"><input id="f-consent" type="checkbox" style="width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:#5546D9">
+<label for="f-consent" style="font-size:15px;line-height:1.5;color:#3D3868">Autorizo el tratamiento de mis datos personales según la <a href="privacidad.html" target="_blank" rel="noopener" style="color:#5546D9">Política de Tratamiento de Datos</a> <span class="req">*</span></label></div>
 <p id="err" role="alert" hidden style="margin:20px 0 0;font-weight:700;font-size:15px;color:#B3261E"></p>
 <button type="button" id="submit" class="btn btn-n" style="margin-top:28px;width:100%">Agendar llamada</button>
 </div></div></div></main>
@@ -80,10 +82,11 @@
 <div style="display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:16px">
 <a href="https://api.whatsapp.com/send?phone=573024451526&text=Hola%21%20Quiero%20m%C3%A1s%20informaci%C3%B3n%20de%20sus%20planes%20mensuales%20de%20marketing%20de%20contenido" target="_blank" rel="noopener" style="text-decoration:none">+57 302 445 1526</a>
 <a href="mailto:contacto@overtonelab.com" style="text-decoration:none">contacto@overtonelab.com</a>
-<a href="privacidad.html" style="text-decoration:none;color:#CDC5FD;font-size:14px;margin-top:8px">Política de privacidad</a>
+<div style="display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:8px"><a href="privacidad.html" style="text-decoration:none;color:#CDC5FD;font-size:14px">Política de Tratamiento de Datos</a><a href="terminos.html" style="text-decoration:none;color:#CDC5FD;font-size:14px">Términos y condiciones</a></div>
+<p style="margin:8px 0 0;font-size:13px;font-weight:500;color:#CDC5FD">© 2026 OVERTONE LAB S.A.S. · NIT 902.089.100-3 · Todos los derechos reservados.</p>
 </div></div></footer>
 <script src="assets/embudo/config.js"></script>
-<script>window.OT_I18N={"loading": "Cargando horarios…", "noSlots": "No hay horarios disponibles en este momento. Escríbenos por WhatsApp y te ayudamos.", "goals": ["Conseguir más clientes", "Vender un producto o servicio", "Posicionarme como autoridad", "Más alcance de marca"], "budgets": ["Menos de $2M", "$2M – $3,8M", "$3,8M – $6M", "$6M – $10M", "Más de $10M"], "missName": "Nombre completo", "missSocial": "Enlaces a tus redes", "missBiz": "Tu negocio", "missGoal": "Mejor resultado en 90 días", "missBudget": "Inversión al mes", "missPhone": "WhatsApp", "missEmail": "Correo", "missConsent": "Autorización de datos", "errMissing": "Falta completar: ", "errServer": "No pudimos agendar tu llamada. Intenta de nuevo o escríbenos por WhatsApp.", "errTaken": "Ese horario ya fue tomado. Elige otro, por favor.", "sending": "Agendando…", "submit": "Agendar llamada", "thanksTitleN": "¡Gracias, {n}! Tu llamada está agendada", "soons": ["Este mes", "En 60 días, aún explorando", "Sin fecha definida"]};</script>
+<script>window.OT_I18N={"loading": "Cargando horarios…", "noSlots": "No hay horarios disponibles en este momento. Escríbenos por WhatsApp y te ayudamos.", "goals": ["Conseguir más clientes", "Vender un producto o servicio", "Posicionarme como autoridad", "Más alcance de marca"], "budgets": ["Menos de $2M", "$2M – $3,8M", "$3,8M – $6M", "$6M – $10M", "Más de $10M"], "missName": "Nombre completo", "missSocial": "Enlaces a tus redes", "missBiz": "Tu negocio", "missGoal": "Mejor resultado en 90 días", "missBudget": "Inversión al mes", "missPhone": "WhatsApp", "missEmail": "Correo", "missConsent": "Autorización de datos", "errMissing": "Falta completar: ", "errServer": "No pudimos agendar tu llamada. Intenta de nuevo o escríbenos por WhatsApp.", "errTaken": "Ese horario ya fue tomado. Elige otro, por favor.", "errDup": "Ya tienes una llamada agendada con este correo. Si necesitas cambiarla, escríbenos por WhatsApp.", "sending": "Agendando…", "submit": "Agendar llamada", "thanksTitleN": "¡Gracias, {n}! Tu llamada está agendada", "soons": ["Este mes", "En 60 días, aún explorando", "Sin fecha definida"]};</script>
 <script src="assets/embudo/embudo.js" defer></script>
 </body>
 </html>

@@ -15,12 +15,12 @@ TT = 'https://www.tiktok.com/@andres.overtone'
 def e(s): return html.escape(s, quote=True)
 
 PATHS = {  # url pública por idioma y página
- 'es': {'home': '/', 'book': '/agendar.html', 'thanks': '/gracias.html', 'priv': '/privacidad.html', 'tools': '/herramientas.html'},
- 'en': {'home': '/en/', 'book': '/en/book.html', 'thanks': '/en/thanks.html', 'priv': '/en/privacy.html', 'tools': '/en/tools.html'},
+ 'es': {'home': '/', 'book': '/agendar.html', 'thanks': '/gracias.html', 'priv': '/privacidad.html', 'tools': '/herramientas.html', 'terms': '/terminos.html'},
+ 'en': {'home': '/en/', 'book': '/en/book.html', 'thanks': '/en/thanks.html', 'priv': '/en/privacy.html', 'tools': '/en/tools.html', 'terms': '/en/terms.html'},
 }
 FILES = {  # archivo de salida
- 'es': {'home': 'index.html', 'book': 'agendar.html', 'thanks': 'gracias.html', 'priv': 'privacidad.html', 'tools': 'herramientas.html'},
- 'en': {'home': 'en/index.html', 'book': 'en/book.html', 'thanks': 'en/thanks.html', 'priv': 'en/privacy.html', 'tools': 'en/tools.html'},
+ 'es': {'home': 'index.html', 'book': 'agendar.html', 'thanks': 'gracias.html', 'priv': 'privacidad.html', 'tools': 'herramientas.html', 'terms': 'terminos.html'},
+ 'en': {'home': 'en/index.html', 'book': 'en/book.html', 'thanks': 'en/thanks.html', 'priv': 'en/privacy.html', 'tools': 'en/tools.html', 'terms': 'en/terms.html'},
 }
 OTHER = {'es': 'en', 'en': 'es'}
 
@@ -60,7 +60,7 @@ def head(L, T, page, title, desc, robots=None, extra=''):
           '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
           '<meta property="og:image:alt" content="%s">' % ('Overtone Lab: social media content in Medellín' if L=='en' else 'Overtone Lab: contenido para redes sociales en Medellín'),
           '<meta name="twitter:card" content="summary_large_image">',
-          '<meta name="theme-color" content="#2A2659">',
+          '<meta name="theme-color" content="#2A2659">', '<meta name="referrer" content="strict-origin-when-cross-origin">',
           '<link rel="icon" href="/favicon.ico" sizes="any">',
           '<link rel="icon" type="image/png" sizes="32x32" href="%s">' % img(L, 'favicon-32.png'),
           '<link rel="apple-touch-icon" href="%s">' % img(L, 'apple-touch-icon.png'),
@@ -85,14 +85,16 @@ def header(L, T, page):
         es_cls, es_href, 'aria-current="page"' if L == 'es' else '', en_cls, en_href, 'aria-current="page"' if L == 'en' else '')
 
 def footer(L, T):
+    import datetime
     return '''<footer style="background:#151029;color:#fff;padding:40px 0">
 <div class="wrap" style="display:flex;flex-direction:column;gap:14px">
 <p style="margin:0;font-weight:800;font-size:22px">%s</p>
 <div style="display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:16px">
 <a href="%s" target="_blank" rel="noopener" style="text-decoration:none">+57 302 445 1526</a>
 <a href="mailto:contacto@overtonelab.com" style="text-decoration:none">contacto@overtonelab.com</a>
-<a href="%s" style="text-decoration:none;color:#CDC5FD;font-size:14px;margin-top:8px">%s</a>
-</div></div></footer>''' % (e(T['ask']), WA_INFO, link(L, 'priv'), e(T['consentLink']))
+<div style="display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:8px"><a href="%s" style="text-decoration:none;color:#CDC5FD;font-size:14px">%s</a><a href="%s" style="text-decoration:none;color:#CDC5FD;font-size:14px">%s</a></div>
+<p style="margin:8px 0 0;font-size:13px;font-weight:500;color:#CDC5FD">© %d OVERTONE LAB S.A.S. · NIT 902.089.100-3 · %s</p>
+</div></div></footer>''' % (e(T['ask']), WA_INFO, link(L, 'priv'), e(T['consentLink']), link(L, 'terms'), e(T['termsLink']), datetime.date.today().year, e(T['rights']))
 
 def foot_scripts(L, extra_i18n=None):
     s = '<script src="%s"></script>\n' % asset(L, 'config.js')
@@ -229,9 +231,19 @@ def build_home(L, T):
 <div class="mr-div" aria-hidden="true" style="flex:none;width:2px;margin:2px 0;border-radius:2px;background:rgba(85,70,217,.3)"></div>
 <div style="flex:1 1 200px;text-align:center"><p style="margin:0;font-weight:900;font-size:clamp(22px,2.3vw,30px);letter-spacing:-.02em;line-height:1.05;color:#5546D9">%s</p><p style="margin:8px 0 0;font-size:14px;line-height:1.3;font-weight:700">%s</p></div></div></div>''' % (
         profile_card(L, T, m['h']), e(m['a']), e(T['followers']), e(m['b']), e(T['engagement'])) for m in T['more'])
-    testi = ''.join('''<figure style="margin:0;background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
-<div><div aria-hidden="true" style="color:#F5A623;font-size:22px;letter-spacing:.1em">★★★★★</div><blockquote style="margin:14px 0 0;font-weight:600;font-size:19px;line-height:1.45">%s</blockquote></div>
-<figcaption><span style="display:block;font-weight:900;font-size:17px">%s</span><span style="display:block;margin-top:2px;font-size:14px;font-weight:600;color:#3D3868">%s</span></figcaption></figure>''' % (e(x['q']), e(x['name']), e(x['src'])) for x in T['testi'])
+    import json as _json
+    _rj = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'reviews.json'), encoding='utf-8'))
+    _revs = _rj['items']
+    _sum = _rj['summary']
+    def _card(x):
+        v = x[L]
+        stars = '★' * int(x.get('stars', 5))
+        when = (' · ' + e(x['date'])) if x.get('date') else ''
+        return '''<figure class="rv-card" style="margin:0;background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+<div><div aria-hidden="true" style="color:#F5A623;font-size:22px;letter-spacing:.1em">%s</div><span class="sr">%d / 5</span><blockquote style="margin:14px 0 0;font-weight:600;font-size:19px;line-height:1.45;white-space:pre-line">%s</blockquote></div>
+<figcaption><span style="display:block;font-weight:900;font-size:17px">%s</span><span style="display:block;margin-top:2px;font-size:14px;font-weight:600;color:#3D3868">%s%s</span></figcaption></figure>''' % (stars, int(x.get('stars', 5)), e(v['text']), e(x['name']), e(v['src']), when)
+    testi = '''<p style="text-align:center;margin:0 0 28px;font-weight:800;font-size:18px;color:#3D3868"><span aria-hidden="true" style="color:#F5A623">★</span> %s · %s</p><div class="rv" data-rv><div class="rv-track" tabindex="0" role="region" aria-label="%s">%s</div>
+<div class="rv-ctl" hidden><button type="button" class="rv-btn" data-dir="-1" aria-label="%s">‹</button><div class="rv-bar" aria-hidden="true"><span></span></div><button type="button" class="rv-btn" data-dir="1" aria-label="%s">›</button></div></div>''' % (e(_sum['rating'][L]), e(T['revCount'] % _sum['count']), e(T['testiTitle']), ''.join(_card(x) for x in _revs), e(T['revPrev']), e(T['revNext']))
     steps = ''
     for i, s in enumerate(T['steps']):
         hi = i == 2
@@ -261,7 +273,7 @@ def build_home(L, T):
 
 <section style="background:#DDD9FD;color:#2A2659;padding:96px 0"><div class="wrap">
 <h2 class="h2" style="text-align:center">%s</h2>
-<div class="grid" style="margin-top:48px">%s</div>
+<div style="margin-top:48px">%s</div>
 <div style="text-align:center;margin-top:56px">%s</div></div></section>
 
 <section style="background:#fff;color:#2A2659;padding:96px 0"><div class="wrap">
@@ -304,10 +316,20 @@ def build_home(L, T):
         e(T['planTitle']), e(T['planSub']), plans_html(L, T), e(T['customTitle']), e(T['customTxt']), link(L, 'book'), e(T['customCta']), e(T['planNote']),
         e(T['endTitle']), e(T['endSub']), cta_btn(L, T, 'btn-p'),
         footer(L, T))
+    about = '''<section style="background:#7259F5;color:#fff;padding:80px 0"><div class="wrap" style="max-width:900px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:32px 48px;justify-content:center">
+<img src="%s" alt="%s" width="240" height="240" loading="lazy" style="width:240px;height:240px;border-radius:28px;object-fit:cover;flex:none;border:4px solid #fff">
+<div style="flex:1 1 320px"><p style="margin:0;font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#DDD9FD">%s</p>
+<h2 class="h2" style="font-size:clamp(30px,4.4vw,48px);margin-top:10px">%s</h2>
+<p style="margin:18px 0 0;font-size:20px;line-height:1.5;font-weight:500">%s</p>
+<div style="margin-top:28px">%s</div></div></div></div></section>
+''' % (img(L, 'andres.webp'), e(T['aboutAlt']), e(T['aboutTag']), e(T['aboutTitle']), e(T['aboutTxt']), cta_btn(L, T, 'btn-w'))
+    _mk = '<section style="background:#fff;color:#2A2659;padding:96px 0"><div class="wrap">'
+    assert body.count(_mk) == 1
+    body = body.replace(_mk, about + _mk, 1)
     return head(L, T, 'home', T['title'], T['desc'], extra=(GSC if L == 'es' else '') + jsonld(L, T)) + '\n' + body + '\n' + foot_scripts(L)
 
 def i18n_for(T):
-    keys = ['loading', 'noSlots', 'goals', 'budgets', 'missName', 'missSocial', 'missBiz', 'missGoal', 'missBudget', 'missPhone', 'missEmail', 'missConsent', 'errMissing', 'errServer', 'errTaken', 'sending', 'submit', 'thanksTitleN']
+    keys = ['loading', 'noSlots', 'goals', 'budgets', 'missName', 'missSocial', 'missBiz', 'missGoal', 'missBudget', 'missPhone', 'missEmail', 'missConsent', 'errMissing', 'errServer', 'errTaken', 'errDup', 'sending', 'submit', 'thanksTitleN']
     d = {k: T[k] for k in keys}
     d['soons'] = T['soon']
     return d
@@ -349,7 +371,8 @@ def build_book(L, T):
 <label class="lb" for="f-email">%s <span class="req">*</span></label><input id="f-email" class="in" type="email" autocomplete="email">
 <label class="lb" for="f-ref">%s</label><input id="f-ref" class="in" type="text">
 <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" type="text" tabindex="-1" autocomplete="off"></div>
-<div style="display:flex;gap:12px;align-items:flex-start;margin-top:28px"><input id="f-consent" type="checkbox" style="width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:#5546D9">
+<p style="margin:24px 0 0;font-size:14px;line-height:1.5;color:#3D3868">%s</p>
+<div style="display:flex;gap:12px;align-items:flex-start;margin-top:12px"><input id="f-consent" type="checkbox" style="width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:#5546D9">
 <label for="f-consent" style="font-size:15px;line-height:1.5;color:#3D3868">%s <a href="%s" target="_blank" rel="noopener" style="color:#5546D9">%s</a> <span class="req">*</span></label></div>
 <p id="err" role="alert" hidden style="margin:20px 0 0;font-weight:700;font-size:15px;color:#B3261E"></p>
 <button type="button" id="submit" class="btn btn-n" style="margin-top:28px;width:100%%">%s</button>
@@ -357,7 +380,11 @@ def build_book(L, T):
 %s''' % (header(L, T, 'book'), link(L, 'thanks'), e(T['bookTitle']), e(T['bookMeta']), e(T['bookDays']), e(T['waLine']), waurl, e(T['waCta']), e(T['demoNote']),
          e(T['pickDate']), e(T['pickTime']), e(T['next']), e(T['back']), e(T['detailsTitle']),
          e(T['fName']), e(T['fSocial']), e(T['fBiz']), e(T['fSoon']), e(T['fGoal']), e(T['fBudget']), e(T['budgetNote']), e(T['fPhone']), e(T['fEmail']), e(T['fRef']),
-         e(T['consent']), link(L, 'priv'), e(T['consentLink']), e(T['submit']), footer(L, T))
+         e(T['avisoForm']), e(T['consent']), link(L, 'priv'), e(T['consentLink']), e(T['submit']), footer(L, T))
+    _row = '<div style="margin-top:20px;display:flex;align-items:center;gap:14px"><img src="%s" alt="%s" width="56" height="56" style="width:56px;height:56px;border-radius:50%%;object-fit:cover;flex:none"><p style="margin:0;font-size:16px;line-height:1.4;font-weight:700;color:#2A2659">%s</p></div>' % (img(L, 'andres-sm.webp'), e(T['aboutAlt']), e(T['bookAbout']))
+    _mk = '<div style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#DDD9FD;border-radius:16px'
+    assert body.count(_mk) == 1
+    body = body.replace(_mk, _row + _mk, 1)
     return head(L, T, 'book', T['bookPageTitle'], T['desc'], robots='noindex,follow') + '\n' + body + '\n' + foot_scripts(L, i18n_for(T))
 
 def icon_links():
@@ -512,6 +539,18 @@ def build_tools(L, T):
         e(X['together']), icon_links(), footer(L, T))
     return head(L, T, 'tools', X['pageTitle'], X['desc'], robots='noindex,follow') + '\n' + body + '\n' + foot_scripts(L)
 
+def build_terms(L):
+    from privacy import ES_TERMS, EN_TERMS
+    T = ES if L == 'es' else EN
+    P = ES_TERMS if L == 'es' else EN_TERMS
+    body = '''%s
+<main style="background:#fff;padding:64px 0 96px"><div class="wrap" style="max-width:820px">
+<h1 class="h2" style="font-size:clamp(30px,4.4vw,48px);color:#2A2659">%s</h1>
+<p style="margin:12px 0 24px;font-weight:600;color:#3D3868">%s</p>
+<div class="prose">%s</div></div></main>
+%s''' % (header(L, T, 'terms'), e(P['title']), e(P['updated']), P['html'], footer(L, T))
+    return head(L, T, 'terms', T['termsPageTitle'], P['desc']) + '\n' + body + '\n' + foot_scripts(L)
+
 def write(path, content):
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -524,4 +563,5 @@ if __name__ == '__main__':
         write(FILES[L]['thanks'], build_thanks(L, T))
         write(FILES[L]['priv'], build_priv(L))
         write(FILES[L]['tools'], build_tools(L, T))
+        write(FILES[L]['terms'], build_terms(L))
     print('ok', OUT)

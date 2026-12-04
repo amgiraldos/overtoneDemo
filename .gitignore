@@ -34,3 +34,12 @@ coverage
 
 # Vitest
 __screenshots__/
+
+# Secretos: nunca subir
+.env
+.env.*
+*.pem
+*.key
+secrets*
+*token*.txt
+credentials*.json

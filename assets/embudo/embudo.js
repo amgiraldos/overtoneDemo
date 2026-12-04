@@ -138,6 +138,7 @@
         .then(function (res) {
           if (res.s === 200 || res.s === 201) { finish(); return; }
           S.busy = false; submit.textContent = I.submit; submit.classList.remove('btn-off');
+          if (res.s === 409 && res.j && res.j.error === 'already_booked') { err.textContent = I.errDup; err.hidden = false; return; }
           if (res.s === 409) { err.textContent = I.errTaken; err.hidden = false; S.time = ''; setStep(1); loadSlots(); return; }
           err.textContent = I.errServer; err.hidden = false;
         })
@@ -197,3 +198,29 @@
     el.addEventListener('keydown', function (ev) { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target === el) { ev.preventDefault(); playIn(el); } });
   });
 })();
+
+  /* ---------- Reseñas: carrusel ---------- */
+  (function () {
+    var wrap = document.querySelector('[data-rv]');
+    if (!wrap) return;
+    var tr = wrap.querySelector('.rv-track'), ctl = wrap.querySelector('.rv-ctl');
+    var bar = ctl.querySelector('.rv-bar span'), btns = ctl.querySelectorAll('.rv-btn');
+    function upd() {
+      var max = tr.scrollWidth - tr.clientWidth;
+      if (max <= 4) { ctl.hidden = true; tr.classList.add('few'); return; }
+      tr.classList.remove('few'); ctl.hidden = false;
+      var w = Math.max(15, Math.min(100, tr.clientWidth / tr.scrollWidth * 100));
+      bar.style.width = w + '%';
+      bar.style.marginLeft = ((tr.scrollLeft / max) * (100 - w)) + '%';
+      btns[0].disabled = tr.scrollLeft <= 2; btns[1].disabled = tr.scrollLeft >= max - 2;
+    }
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener('click', function () {
+        var card = tr.querySelector('.rv-card');
+        tr.scrollBy({ left: (+b.getAttribute('data-dir')) * (card ? card.offsetWidth + 16 : 300), behavior: 'smooth' });
+      });
+    });
+    tr.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  })();

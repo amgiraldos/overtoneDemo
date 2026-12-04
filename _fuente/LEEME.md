@@ -19,3 +19,9 @@ Respaldo del código que arma las páginas del sitio. Las páginas ya terminadas
 - El `sitemap.xml`, `llms.txt` y `404.html` se editan a mano en la raíz.
 - La etiqueta de verificación de Search Console está en `build.py` (constante GSC).
 - Si cambias los precios o la cantidad de videos de un plan, cámbialos también en la ficha de Google Maps.
+
+## Reseñas
+- Viven en `reviews.json` (nombre, estrellas, fecha, texto, idioma original `es` o `en`). Cada idioma muestra solo las suyas.
+- Para agregar una (dentro de `items`): pega la reseña tal cual aparece en Google Maps, añade una entrada al archivo, ejecuta `python3 build.py <salida>` y publica.
+- Si caben todas en pantalla, el carrusel oculta flechas e indicador solo.
+- Cada reseña lleva el texto en español y en inglés (el que no es el original, marcado como traducido). El total de reseñas y la calificación (`summary`) se actualizan al inicio del archivo.
