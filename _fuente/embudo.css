@@ -104,3 +104,11 @@ a{color:inherit}
 @media (hover:none){.rv-btn{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [hidden]{display:none!important}
+
+.step{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.step:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(21,16,41,.22)}
+.step-hi{box-shadow:0 0 0 1px rgba(114,89,245,.55),0 0 24px rgba(114,89,245,.45)}
+.step-hi:hover{box-shadow:0 0 0 1px rgba(114,89,245,.8),0 0 30px rgba(114,89,245,.65),0 14px 28px rgba(21,16,41,.25)}
+.step-hi::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:stepSheen 5s ease-in-out infinite;pointer-events:none}
+@keyframes stepSheen{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.step-hi::after{animation:none;display:none}.step{transition:none}}

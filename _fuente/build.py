@@ -256,9 +256,9 @@ def build_home(L, T):
     steps = ''
     for i, s in enumerate(T['steps']):
         hi = i == 2
-        steps += '''<div style="background:%s;color:%s;border-radius:24px;padding:24px 20px"><div style="width:44px;height:44px;border-radius:50%%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;background:%s;color:#fff">%d</div>
+        steps += '''<div class="step%s" style="background:%s;color:%s;border-radius:24px;padding:24px 20px"><div style="width:44px;height:44px;border-radius:50%%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;background:%s;color:#fff">%d</div>
 <h3 style="margin:16px 0 8px;font-weight:900;font-size:19px;letter-spacing:-.01em">%s</h3><p style="margin:0;font-size:16px;line-height:1.5;font-weight:500">%s</p></div>''' % (
-            '#2A2659' if hi else '#DDD9FD', '#fff' if hi else '#2A2659', '#7259F5' if hi else '#2A2659', i + 1, e(s['t']), e(s['d']))
+            ' step-hi' if hi else '', '#2A2659' if hi else '#DDD9FD', '#fff' if hi else '#2A2659', '#7259F5' if hi else '#2A2659', i + 1, e(s['t']), e(s['d']))
     body = '''%s
 <main>
 <section style="background:#7259F5;color:#fff;padding:80px 0 96px;text-align:center"><div class="wrap">
