@@ -123,3 +123,10 @@ a{color:inherit}
 .rv-card figcaption span:first-child{font-size:15px!important}
 .rv-card figcaption span+span{font-size:13px!important}
 }
+
+@media (max-width:639px){
+.rv-track{padding-left:14%;padding-right:14%;gap:12px}
+.rv-card{flex-basis:72%;scroll-snap-align:center}
+.rv-track,.rv-track.more-l,.rv-track.more-r,.rv-track.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.4) 4%,#000 15%,#000 85%,rgba(0,0,0,.4) 96%,transparent);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.4) 4%,#000 15%,#000 85%,rgba(0,0,0,.4) 96%,transparent)}
+.rv-track.few{padding-left:2px;padding-right:2px;-webkit-mask-image:none;mask-image:none}
+}

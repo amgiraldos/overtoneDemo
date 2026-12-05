@@ -223,7 +223,6 @@
       var from = tr.scrollLeft, dist = to - from;
       if (!dist) return;
       target = to;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { tr.scrollLeft = to; target = null; return; }
       var dur = Math.min(750, 420 + Math.abs(dist) * .25), t0 = null;
       tr.style.scrollSnapType = 'none';
       function step(ts) {
