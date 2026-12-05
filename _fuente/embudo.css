@@ -112,3 +112,14 @@ a{color:inherit}
 .step-hi::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:stepSheen 5s ease-in-out infinite;pointer-events:none}
 @keyframes stepSheen{0%,55%{left:-60%}100%{left:130%}}
 @media (prefers-reduced-motion:reduce){.step-hi::after{animation:none;display:none}.step{transition:none}}
+
+.rv-q{display:none}
+@media (max-width:639px){
+.rv-more{display:none}.rv-q{display:inline}
+.rv-card{flex-basis:72%}
+.rv-card{padding:20px!important;gap:16px!important;border-radius:20px!important}
+.rv-card blockquote{font-size:16px!important;margin-top:10px!important}
+.rv-card [aria-hidden="true"]:first-child{font-size:18px!important}
+.rv-card figcaption span:first-child{font-size:15px!important}
+.rv-card figcaption span+span{font-size:13px!important}
+}

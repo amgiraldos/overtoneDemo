@@ -248,9 +248,13 @@ def build_home(L, T):
         v = x[L]
         stars = '★' * int(x.get('stars', 5))
         when = (' · ' + e(x['date'])) if x.get('date') else ''
+        _t = e(v['text'])
+        if '\n\n' in _t:
+            _a, _b = _t.split('\n\n', 1)
+            _t = _a + '<span class="rv-q" aria-hidden="true">”</span><span class="rv-more">\n\n' + _b + '</span>'
         return '''<figure class="rv-card" style="margin:0;background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
 <div><div aria-hidden="true" style="color:#F5A623;font-size:22px;letter-spacing:.1em">%s</div><span class="sr">%d / 5</span><blockquote style="margin:14px 0 0;font-weight:600;font-size:19px;line-height:1.45;white-space:pre-line">%s</blockquote></div>
-<figcaption><span style="display:block;font-weight:900;font-size:17px">%s</span><span style="display:block;margin-top:2px;font-size:14px;font-weight:600;color:#3D3868">%s%s</span></figcaption></figure>''' % (stars, int(x.get('stars', 5)), e(v['text']), e(x['name']), e(v['src']), when)
+<figcaption><span style="display:block;font-weight:900;font-size:17px">%s</span><span style="display:block;margin-top:2px;font-size:14px;font-weight:600;color:#3D3868">%s%s</span></figcaption></figure>''' % (stars, int(x.get('stars', 5)), _t, e(x['name']), e(v['src']), when)
     testi = '''<p style="text-align:center;margin:0 0 28px;font-weight:800;font-size:18px;color:#3D3868"><span aria-hidden="true" style="color:#F5A623">★</span> %s · %s</p><div class="rv" data-rv><div class="rv-track" tabindex="0" role="region" aria-label="%s">%s</div>
 <button type="button" class="rv-btn rv-prev" data-dir="-1" aria-label="%s" hidden>‹</button><button type="button" class="rv-btn rv-next" data-dir="1" aria-label="%s" hidden>›</button></div>''' % (e(_sum['rating'][L]), e(T['revCount'] % _sum['count']), e(T['testiTitle']), ''.join(_card(x) for x in _revs), e(T['revPrev']), e(T['revNext']))
     steps = ''

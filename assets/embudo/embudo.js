@@ -214,11 +214,38 @@
       btns[0].disabled = atS; btns[1].disabled = atE;
       tr.classList.toggle('more-l', !atS); tr.classList.toggle('more-r', !atE);
     }
+    var anim = null, target = null;
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function slide(to) {
+      var max = tr.scrollWidth - tr.clientWidth;
+      to = Math.max(0, Math.min(max, to));
+      if (anim) cancelAnimationFrame(anim);
+      var from = tr.scrollLeft, dist = to - from;
+      if (!dist) return;
+      target = to;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { tr.scrollLeft = to; target = null; return; }
+      var dur = Math.min(750, 420 + Math.abs(dist) * .25), t0 = null;
+      tr.style.scrollSnapType = 'none';
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        tr.scrollLeft = from + dist * ease(p);
+        if (p < 1) anim = requestAnimationFrame(step);
+        else { anim = null; target = null; tr.style.scrollSnapType = ''; }
+      }
+      anim = requestAnimationFrame(step);
+    }
     Array.prototype.forEach.call(btns, function (b) {
       b.addEventListener('click', function () {
         var card = tr.querySelector('.rv-card');
-        tr.scrollBy({ left: (+b.getAttribute('data-dir')) * (card ? card.offsetWidth + 16 : 300), behavior: 'smooth' });
+        var gap = parseFloat(getComputedStyle(tr).columnGap) || 16;
+        var w = card ? card.offsetWidth + gap : 300;
+        var base = target !== null ? target : tr.scrollLeft;
+        slide(Math.round(base / w) * w + (+b.getAttribute('data-dir')) * w);
       });
+    });
+    ['wheel', 'touchstart', 'pointerdown'].forEach(function (ev) {
+      tr.addEventListener(ev, function () { if (anim) { cancelAnimationFrame(anim); anim = null; target = null; tr.style.scrollSnapType = ''; } }, { passive: true });
     });
     tr.addEventListener('scroll', upd, { passive: true });
     window.addEventListener('resize', upd);
