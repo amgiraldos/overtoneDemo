@@ -156,7 +156,7 @@
 
   <footer>
     <div id="status"><span id="statusText">Iniciando…</span></div>
-    <div>Seguidores cada minuto · publicaciones y outlier cada 30 min · <button class="linkbtn" id="resetTok" type="button">cambiar token</button></div>
+    <div>Seguidores cada 3 min · publicaciones y outlier cada hora · <button class="linkbtn" id="resetTok" type="button">cambiar token</button></div>
   </footer>
 </div>
 
@@ -184,8 +184,8 @@
 (function(){
   "use strict";
   var GOAL = 10000;                    // <-- cambia aquí tu meta de seguidores
-  var FAST_MS = 60 * 1000;             // seguidores: cada minuto
-  var FULL_MS = 30 * 60 * 1000;        // publicaciones y outlier: cada 30 min
+  var FAST_MS = 3 * 60 * 1000;         // seguidores: cada 3 minutos
+  var FULL_MS = 60 * 60 * 1000;        // publicaciones y outlier: cada hora
   var TZ = "America/Bogota";
   var API_IG = "https://graph.instagram.com";            // token de Instagram (IGAA…)
   var API_FB = "https://graph.facebook.com/v26.0";       // token unificado / Facebook (EAA…) + ID de cuenta
@@ -206,7 +206,7 @@
   function baseFor(t){ return isFb(t) ? API_FB : API_IG; }
   function acct(){ return isFb() ? "/" + igId : "/me"; }
   var shown = { followers: null, posts: null, outlier: null };
-  var lastOk = 0, timers = [], fullBusy = false, views = {};
+  var lastOk = 0, timers = [], fullBusy = false, views = {}, blocked = false, fails = 0, gen = 0;
   var hist = loadHist();
 
   /* ---------- fechas (Bogotá) ---------- */
@@ -340,13 +340,16 @@
     if (e && e.net) return ["No pude conectar con Instagram. Revisa tu internet; si sigue igual, el navegador puede estar bloqueando la consulta.", "retry"];
     if (c === 190 || c === 102) return ["Instagram rechazó el token (código " + c + "): " + m, "token"];
     if (c === 4 || c === 17 || c === 32 || c === 613) return ["Instagram pidió esperar un poco (límite de consultas). Reintento solo.", null];
-    if (c === 10 || c === 200 || /permission/i.test(m)) return ["Al token le falta un permiso (código " + (c || "?") + "): " + m, "token"];
+    if (c === 200 && /block/i.test(m)) return ["Meta bloqueó el acceso a la API (código 200): " + m.replace(/\.+$/,"") + ". Genera un token nuevo; si sigue igual, revisa tu app en developers.facebook.com.", "token"];
+    if (c === 10 || c === 200 || /permission/i.test(m)) return ["Instagram dijo que falta un permiso (código " + (c || "?") + "): " + m, "token"];
     return ["Instagram respondió con un error (" + (c || "?") + "): " + m, "retry"];
   }
   function handleErr(e){
     var ex = explain(e); setLive(false);
+    fails++;
+    if (ex[1] === "token") blocked = true;   // con el token rechazado dejamos de consultar hasta que pegues uno nuevo
     if (ex[1] === "token") setStatus(ex[0], true, "Cambiar token", function(){ openSetup(ex[0], true); });
-    else if (ex[1] === "retry") setStatus(ex[0] + (lastOk ? " Mostrando el último dato." : ""), true, "Reintentar", function(){ loadFast(); loadFull(); });
+    else if (ex[1] === "retry") setStatus(ex[0] + (lastOk ? " Mostrando el último dato." : ""), true, "Reintentar", function(){ start(); });
     else setStatus(ex[0], true);
     return ex[1];
   }
@@ -358,7 +361,7 @@
       if (typeof j.followers_count !== "number") throw new Error("Instagram no devolvió el número de seguidores (¿la cuenta es profesional?)");
       hist[keyOf(new Date())] = j.followers_count; saveHist();
       renderFollowers(j.followers_count);
-      lastOk = Date.now(); setLive(true); ago();
+      lastOk = Date.now(); fails = 0; setLive(true); ago();
     } catch(e){ handleErr(e); }
   }
 
@@ -402,6 +405,7 @@
       } else {
         renderOutlier(null, noPerm ? "Falta el permiso de estadísticas en el token para calcular el outlier." : "sin reels con views en los últimos 30 días");
       }
+      fails = 0;
     } catch(e){
       handleErr(e);
     } finally { fullBusy = false; }
@@ -448,13 +452,20 @@
 
   /* ---------- arranque ---------- */
   function start(){
-    timers.forEach(clearInterval); timers = [];
+    timers.forEach(function(t){ clearTimeout(t); clearInterval(t); }); timers = [];
+    blocked = false; fails = 0; var g = ++gen;
     setStatus("Conectando con Instagram…", false);
+    // cada tarea se reprograma sola; si hay errores espera el doble (hasta 8×) y si el token fue rechazado se detiene
+    function loop(fn, base, slot){
+      Promise.resolve(fn()).then(function(){
+        if (blocked || g !== gen) return;
+        timers[slot] = setTimeout(function(){ loop(fn, base, slot); }, base * Math.min(Math.pow(2, fails), 8));
+      });
+    }
     maybeRefreshToken().then(function(){
-      loadFast(); loadFull();
-      timers.push(setInterval(loadFast, FAST_MS));
-      timers.push(setInterval(loadFull, FULL_MS));
-      timers.push(setInterval(ago, 30000));
+      loop(loadFast, FAST_MS, 0);
+      loop(loadFull, FULL_MS, 1);
+      timers[2] = setInterval(ago, 30000);
     });
   }
 
