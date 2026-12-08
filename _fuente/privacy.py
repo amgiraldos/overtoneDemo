@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 ES_PRIV = {
  'title': 'Política de Tratamiento de Datos Personales',
- 'updated': 'Vigente desde el 3 de diciembre de 2026 · Última actualización: 3 de diciembre de 2026',
+ 'updated': 'Vigente desde el 3 de diciembre de 2026 · Última actualización: 8 de diciembre de 2026',
  'desc': 'Política de Tratamiento de Datos Personales de OVERTONE LAB S.A.S.: qué datos recogemos, para qué y cómo ejercer tus derechos.',
  'html': '''
 <p>Esta política explica qué datos personales recogemos en overtonelab.com, para qué los usamos y cómo puedes ejercer tus derechos. Aplica a quienes agendan una llamada, nos escriben por WhatsApp o correo, o visitan este sitio.</p>
@@ -15,13 +15,14 @@ ES_PRIV = {
 <li>El día y la hora de la llamada que eliges.</li>
 <li>Si nos escribes por WhatsApp o correo, los datos y mensajes que nos envíes.</li>
 </ul>
-<p>No pedimos datos sensibles ni datos de menores de edad. Este sitio no usa herramientas de analítica ni cookies de seguimiento o publicidad.</p>
+<p>No pedimos datos sensibles ni datos de menores de edad. Este sitio usa el píxel de Meta (Facebook e Instagram), que guarda cookies en tu navegador y envía a Meta datos de navegación, como las páginas que visitas, el tipo de dispositivo y tu dirección IP. Puedes bloquear estas cookies desde la configuración de tu navegador o desde tu cuenta de Meta.</p>
 
 <h2>3. Para qué los usamos</h2>
 <ul>
 <li>Agendar y realizar la llamada de descubrimiento, y enviarte la invitación y recordatorios.</li>
 <li>Conocer tu negocio antes de la llamada y evaluar si nuestro servicio es adecuado para ti.</li>
 <li>Contactarte sobre este servicio por correo o WhatsApp.</li>
+<li>Medir las visitas al sitio y mostrar los anuncios de Overtone Lab en Facebook e Instagram a personas que lo visitaron. Estos datos los procesa Meta, que puede almacenarlos fuera de Colombia, bajo sus propias políticas.</li>
 </ul>
 <p>No vendemos ni alquilamos tus datos, y no los usamos para publicidad de terceros.</p>
 
@@ -47,7 +48,7 @@ ES_PRIV = {
 
 EN_PRIV = {
  'title': 'Personal Data Processing Policy',
- 'updated': 'In force since December 3, 2026 · Last updated: December 3, 2026',
+ 'updated': 'In force since December 3, 2026 · Last updated: December 8, 2026',
  'desc': 'Personal Data Processing Policy of OVERTONE LAB S.A.S.: what data we collect, why and how to exercise your rights.',
  'html': '''
 <p>This policy explains what personal data we collect on overtonelab.com, what we use it for and how you can exercise your rights. It applies to people who book a call, contact us on WhatsApp or by email, or visit this site.</p>
@@ -61,13 +62,14 @@ EN_PRIV = {
 <li>The day and time of the call you choose.</li>
 <li>If you contact us by WhatsApp or email, the details and messages you send us.</li>
 </ul>
-<p>We do not ask for sensitive data or data about minors. This site does not use analytics tools or tracking or advertising cookies.</p>
+<p>We do not ask for sensitive data or data about minors. This site uses the Meta pixel (Facebook and Instagram), which stores cookies in your browser and sends Meta browsing data such as the pages you visit, your device type and your IP address. You can block these cookies in your browser settings or in your Meta account.</p>
 
 <h2>3. What we use it for</h2>
 <ul>
 <li>To schedule and hold the discovery call, and to send you the invitation and reminders.</li>
 <li>To learn about your business before the call and assess whether our service fits you.</li>
 <li>To contact you about this service by email or WhatsApp.</li>
+<li>To measure visits to the site and show Overtone Lab ads on Facebook and Instagram to people who visited it. Meta processes this data and may store it outside Colombia, under its own policies.</li>
 </ul>
 <p>We do not sell or rent your data, and we do not use it for third-party advertising.</p>
 
