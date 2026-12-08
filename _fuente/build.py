@@ -430,7 +430,7 @@ def build_thanks(L, T):
 <section style="padding:56px 0 64px;text-align:center"><p style="margin:0 0 20px;font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#3D3868">%s</p>%s</section>
 </main>
 %s''' % (header(L, T, 'thanks'), e(T['thanksTitle']), e(T['thanksSub']), e(T['thanksHead']), e(T['thanksTxt']), e(T['follow']), icon_links(), footer(L, T))
-    return head(L, T, 'thanks', T['thanksPageTitle'], T['desc'], robots='noindex,nofollow') + '\n' + body + '\n' + foot_scripts(L, i18n_for(T))
+    return head(L, T, 'thanks', T['thanksPageTitle'], T['desc'], robots='noindex,nofollow') + '\n' + body + '\n<script>fbq(\'track\', \'Schedule\');</script>\n' + foot_scripts(L, i18n_for(T))
 
 def build_priv(L):
     from privacy import ES_PRIV, EN_PRIV
