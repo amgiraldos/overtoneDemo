@@ -136,7 +136,16 @@
       fetch(CFG.apiBase + '/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
         .then(function (res) {
-          if (res.s === 200 || res.s === 201) { finish(); return; }
+          if (res.s === 200 || res.s === 201) {
+            /* Píxel de Meta: solo cuando la API confirma la reserva, una vez, sin datos del formulario. Si está bloqueado, la reserva sigue igual. */
+            var sent = false;
+            if (!S.tracked) {
+              S.tracked = true;
+              try { if (typeof window.fbq === 'function') { window.fbq('track', 'Schedule'); sent = true; } } catch (e) {}
+            }
+            if (sent) setTimeout(finish, 350); else finish();
+            return;
+          }
           S.busy = false; submit.textContent = I.submit; submit.classList.remove('btn-off');
           if (res.s === 409 && res.j && res.j.error === 'already_booked') { err.textContent = I.errDup; err.hidden = false; return; }
           if (res.s === 409) { err.textContent = I.errTaken; err.hidden = false; S.time = ''; setStep(1); loadSlots(); return; }
