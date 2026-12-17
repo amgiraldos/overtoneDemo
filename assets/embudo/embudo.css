@@ -68,17 +68,14 @@ a{color:inherit}
 
 .vplay:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:640px){
-.vgrid{grid-template-columns:1fr 1fr!important;gap:6px!important}
-.vgrid .vcard:nth-child(4){order:2}
-.vgrid .vcard:nth-child(3){order:3}
-.vgrid .vcard:nth-child(2){order:4}
-.vgrid .vcard{padding:8px!important;border-radius:16px!important}
-.vgrid .vcard>div:first-child{border-radius:12px!important}
-.vgrid .vcard .play{width:40px;height:40px}
-.vgrid .vh{margin:10px 0 2px!important;font-size:11px!important;white-space:nowrap}
-.vgrid .vb{font-size:22px!important}
-.vgrid .vu{display:block;margin-top:2px;font-size:13px!important}
-.vgrid .vm{margin:4px 0 0!important;font-size:11px!important;line-height:1.3}
+.vpage{grid-template-columns:1fr 1fr!important;gap:6px!important}
+.vpage .vcard{padding:8px!important;border-radius:16px!important}
+.vpage .vcard>div:first-child{border-radius:12px!important}
+.vpage .vcard .play{width:40px;height:40px}
+.vpage .vh{margin:10px 0 2px!important;font-size:11px!important;white-space:nowrap}
+.vpage .vb{font-size:22px!important}
+.vpage .vu{display:block;margin-top:2px;font-size:13px!important}
+.vpage .vm{margin:4px 0 0!important;font-size:11px!important;line-height:1.3}
 }
 
 /* Reseñas: carrusel deslizable (scroll-snap) */
@@ -129,4 +126,38 @@ a{color:inherit}
 .rv-card{flex-basis:72%;scroll-snap-align:center}
 .rv-track,.rv-track.more-l,.rv-track.more-r,.rv-track.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.4) 4%,#000 15%,#000 85%,rgba(0,0,0,.4) 96%,transparent);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.4) 4%,#000 15%,#000 85%,rgba(0,0,0,.4) 96%,transparent)}
 .rv-track.few{padding-left:2px;padding-right:2px;-webkit-mask-image:none;mask-image:none}
+}
+
+/* Resultados: 3 páginas de tarjetas con cambio animado */
+.vpage{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.vpage[hidden]{display:none}
+.vpage .vcard{display:flex;flex-direction:column;justify-content:center;transition:opacity .38s ease,transform .38s ease}
+.vpage .vcard.vwide{grid-column:span 2}
+.vpage .vcard:nth-child(2){transition-delay:.06s}.vpage .vcard:nth-child(3){transition-delay:.12s}.vpage .vcard:nth-child(4){transition-delay:.18s}
+.vpage.vp-out .vcard{opacity:0;transform:translateY(-10px);transition-delay:0s!important;transition-duration:.26s}
+.vpage.vp-in .vcard{opacity:0;transform:translateY(16px)}
+.vnav{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:36px}
+.vdots{display:flex;gap:8px}
+.vdots span{width:8px;height:8px;border-radius:50%;background:rgba(205,197,253,.35);transition:background .3s,transform .3s}
+.vdots span.on{background:#fff;transform:scale(1.25)}
+.vplay video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;border:0}
+@media (max-width:900px) and (min-width:641px){.vpage{grid-template-columns:1fr 1fr}}
+
+/* Tarjeta especial de Martina */
+.vstar{position:relative;padding:22px;border-radius:24px;background:linear-gradient(160deg,#1E1745 0%,#151029 55%)!important;border:2px solid rgba(114,89,245,.75);box-shadow:0 0 36px rgba(114,89,245,.35);justify-content:space-between!important;gap:14px;overflow:hidden}
+.vstar::before{content:"";position:absolute;top:-40%;left:-20%;width:60%;height:120%;background:radial-gradient(closest-side,rgba(114,89,245,.35),transparent);pointer-events:none}
+.vtop,.vbot{position:relative}
+.vbadge{display:inline-block;padding:5px 12px;border-radius:999px;background:#7259F5;color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.vhandle{margin:0;font-weight:900;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.02em;line-height:1.05;overflow-wrap:anywhere}
+.vbig{margin:0;font-weight:900;font-size:clamp(34px,4vw,50px);letter-spacing:-.025em;line-height:1.05}
+.vbig span{font-size:.45em;font-weight:700}
+.vstats{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.vstats li{padding:6px 11px;border-radius:999px;background:rgba(205,197,253,.14);color:#CDC5FD;font-size:13px;line-height:1.2;white-space:nowrap}
+.vstats li b{color:#fff;font-weight:800}
+@media (max-width:640px){
+.vstar{order:-1;gap:10px;padding:14px!important}
+.vstar .vhandle{font-size:24px!important;margin:0!important}
+.vstar .vbadge{font-size:11px}
+.vstar .vbig{font-size:34px!important}
+.vstar .vstats li{font-size:12px;padding:6px 10px}
 }

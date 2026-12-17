@@ -192,16 +192,43 @@
     if (current && current.el === el) return;
     restore();
     current = { el: el, html: el.innerHTML };
-    var f = document.createElement('iframe');
-    f.src = 'https://player.vimeo.com/video/' + encodeURIComponent(el.getAttribute('data-vimeo')) + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1';
-    f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
-    f.setAttribute('allowfullscreen', ''); f.title = el.getAttribute('aria-label') || 'Video';
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+    var poster = el.querySelector('img');
+    var f = document.createElement('video');
+    f.src = el.getAttribute('data-video');
+    if (poster) f.poster = poster.currentSrc || poster.src;
+    f.controls = true; f.autoplay = true; f.preload = 'auto';
+    f.setAttribute('playsinline', ''); f.setAttribute('controlslist', 'nodownload');
+    f.setAttribute('aria-label', el.getAttribute('aria-label') || 'Video');
     el.innerHTML = ''; el.appendChild(f);
+    var pr = f.play(); if (pr && pr.catch) pr.catch(function () {});
     el.removeAttribute('role'); el.removeAttribute('tabindex');
     el.style.cursor = 'auto'; el.style.background = '#000';
   };
+  /* Resultados: cambio de página con animación suave */
+  (function () {
+    var wrap = document.getElementById('vpages'), btn = document.getElementById('vmore');
+    if (!wrap || !btn) return;
+    var pages = wrap.querySelectorAll('.vpage'), dots = document.querySelectorAll('.vdots span'), i = 0, busy = false;
+    var warm = function (n) { Array.prototype.forEach.call(pages[n].querySelectorAll('img'), function (im) { var x = new Image(); x.src = im.currentSrc || im.src; }); };
+    var setLabel = function () { btn.textContent = (i === pages.length - 1) ? btn.getAttribute('data-first') : btn.getAttribute('data-more'); };
+    ['pointerenter', 'focus', 'touchstart'].forEach(function (ev) { btn.addEventListener(ev, function () { warm((i + 1) % pages.length); }, { once: true, passive: true }); });
+    btn.addEventListener('click', function () {
+      if (busy) return; busy = true;
+      var cur = pages[i], n = (i + 1) % pages.length, nxt = pages[n];
+      if (typeof restore === 'function') restore();
+      wrap.style.minHeight = wrap.offsetHeight + 'px';
+      cur.classList.add('vp-out');
+      setTimeout(function () {
+        cur.hidden = true; cur.classList.remove('vp-out');
+        nxt.classList.add('vp-in'); nxt.hidden = false;
+        void nxt.offsetWidth;
+        requestAnimationFrame(function () { requestAnimationFrame(function () { nxt.classList.remove('vp-in'); }); });
+        i = n; setLabel();
+        Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle('on', k === i); });
+        setTimeout(function () { wrap.style.minHeight = ''; busy = false; }, 520);
+      }, 270);
+    });
+  })();
   Array.prototype.forEach.call(plays, function (el) {
     el.addEventListener('click', function () { playIn(el); });
     el.addEventListener('keydown', function (ev) { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target === el) { ev.preventDefault(); playIn(el); } });
