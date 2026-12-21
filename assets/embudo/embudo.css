@@ -108,7 +108,7 @@ a{color:inherit}
 .step-hi:hover{box-shadow:0 0 0 1px rgba(114,89,245,.8),0 0 30px rgba(114,89,245,.65),0 14px 28px rgba(21,16,41,.25)}
 .step-hi::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:stepSheen 5s ease-in-out infinite;pointer-events:none}
 @keyframes stepSheen{0%,55%{left:-60%}100%{left:130%}}
-@media (prefers-reduced-motion:reduce){.step-hi::after{animation:none;display:none}.step{transition:none}}
+@media (prefers-reduced-motion:reduce){.step-hi::after{animation:none;display:none}}
 
 .rv-q{display:none}
 @media (max-width:639px){
@@ -160,4 +160,15 @@ a{color:inherit}
 .vstar .vbadge{font-size:11px}
 .vstar .vbig{font-size:34px!important}
 .vstar .vstats li{font-size:12px;padding:6px 10px}
+}
+
+/* Preguntas frecuentes: movimiento suave al pasar el mouse */
+.faq-item{transition:transform .35s ease,box-shadow .35s ease}
+.faq-btn{transition:color .35s ease}
+.faq-icon{transition:transform .35s ease,color .35s ease}
+@media (hover:hover){
+.faq-item:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(21,16,41,.18)}
+.faq-item:hover .faq-btn{color:#5546D9}
+.faq-item:hover .faq-icon{transform:scale(1.18)}
+.faq-item.open:hover .faq-icon{transform:rotate(45deg) scale(1.18)}
 }
